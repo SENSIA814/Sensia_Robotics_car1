@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 494" width="1200" height="494" role="img" aria-labelledby="link-title link-desc">
+  <title id="link-title">HT 底盘控制台与双向通信链路</title>
+  <desc id="link-desc">PC 通过 Wi-Fi 和 SSH 将键盘速度目标发送给 S600；S600 经 USB2CAN 连接 HT 底盘。轮角、速度、电池与状态反馈沿原路返回，在 PC 以 ROS 2 话题发布。四轮示意图不表示底盘尺寸。</desc>
+  <rect width="1200" height="494" rx="22" fill="#142b32"/>
+  <g font-family="DejaVu Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <text x="53" y="56" fill="#a6c3bf" font-size="21" letter-spacing="3">SENSIA   /   ROBOTICS CAR 1</text>
+    <text x="49" y="145" fill="#fffbea" font-size="75" font-weight="700">HT 底盘控制台</text>
+    <text x="55" y="196" fill="#c9ddd6" font-size="29">从键盘速度目标，到四轮状态反馈</text>
+  </g>
+  <!-- CAN command and telemetry tracks, shown with opposite arrowheads. -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+    <g stroke="#ffc279">
+      <path d="M200 302 H364 m-11 -7 11 7 -11 7 M485 302 H656 m-11 -7 11 7 -11 7 M797 302 H982 m-11 -7 11 7 -11 7"/>
+    </g>
+    <g stroke="#7edace">
+      <path d="M364 322 H200 m11 -7 -11 7 11 7 M656 322 H485 m11 -7 -11 7 11 7 M982 322 H797 m11 -7 -11 7 11 7"/>
+    </g>
+  </g>
+  <g fill="#142b32" stroke="#edf4e6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- PC workstation -->
+    <rect x="81" y="263" width="101" height="63" rx="5"/>
+    <path d="M131 326 v13 m-25 0 h50 M77 348 h109"/>
+    <!-- Single-board computer -->
+    <rect x="387" y="273" width="81" height="73" rx="7"/>
+    <rect x="412" y="293" width="28" height="28" rx="3" fill="#7edace" stroke="#7edace"/>
+    <path d="M397 267 v-7 m14 7 v-7 m14 7 v-7 m14 7 v-7 m14 7 v-7 M397 352 v7 m14 -7 v7 m14 -7 v7 m14 -7 v7 m14 -7 v7"/>
+    <!-- Adapter -->
+    <rect x="684" y="284" width="89" height="52" rx="8"/>
+    <path d="M674 298 h10 v24 h-10z M773 299 h11 v22 h-11z"/>
+    <circle cx="705" cy="309" r="4" stroke="none" fill="#7edace"/>
+    <path d="M720 309 h31"/>
+    <!-- Four steered wheels as a schematic, not a dimensional chassis model. -->
+    <rect x="1022" y="263" width="69" height="91" rx="13"/>
+    <path d="M1044 308 h25 m-13 -13 v26" stroke="#7edace" stroke-width="3"/>
+    <g fill="#edf4e6" stroke="none">
+      <rect x="1009" y="260" width="13" height="34" rx="4" transform="rotate(-30 1015 277)"/>
+      <rect x="1091" y="260" width="13" height="34" rx="4" transform="rotate(30 1097 277)"/>
+      <rect x="1009" y="322" width="13" height="34" rx="4" transform="rotate(30 1015 339)"/>
+      <rect x="1091" y="322" width="13" height="34" rx="4" transform="rotate(-30 1097 339)"/>
+    </g>
+  </g>
+  <g font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <g fill="#fffbea" font-weight="700" font-size="36">
+      <text x="132" y="409">PC</text><text x="427" y="409">S600</text><text x="729" y="409">USB2CAN</text><text x="1056" y="409">HT 底盘</text>
+    </g>
+    <g fill="#c9ddd6" font-size="27"><text x="280" y="277">Wi-Fi</text><text x="571" y="277">USB</text><text x="889" y="277">CAN</text></g>
+    <g fill="#a6c3bf" font-size="21"><text x="132" y="449">键盘 · ROS 2</text><text x="427" y="449">速度曲线 · 保护</text><text x="729" y="449">CANalyst-II</text><text x="1056" y="449">驱动 · 反馈</text></g>
+  </g>
+</svg>
