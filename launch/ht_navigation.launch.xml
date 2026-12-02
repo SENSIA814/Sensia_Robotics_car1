@@ -1,0 +1,8 @@
+<launch>
+  <arg name="cmd_vel_topic" default="/cmd_vel"
+       description="Navigation velocity topic (geometry_msgs/msg/Twist)" />
+  <group>
+    <set_remap from="/ht/ftfd_ctrl" to="$(var cmd_vel_topic)" />
+    <include file="$(find-pkg-share ht_can_ros2)/launch/ht_can_ros2.launch.py" />
+  </group>
+</launch>

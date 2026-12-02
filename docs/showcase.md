@@ -34,3 +34,5 @@ bash 启动底盘控制台.sh demo
 | `/ht/motion_info` | 车体前后速度、横向速度和角速度均为零 |
 
 读取当前值时，可从 `monitor` 窗口查看状态，也可在已加载同一 ROS 环境的 PC 终端执行 `ros2 topic echo /ht/bms_info --once`。[部署与运行](../README.md) · [话题映射](../ht_experiment/ros_support.py)
+
+导航或自编 ROS 2 节点可以通过独立的厂家速度订阅接入。[导航接入步骤](navigation.md) · [42 个厂家话题及功能](vendor-topics.md)

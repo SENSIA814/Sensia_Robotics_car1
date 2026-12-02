@@ -4,7 +4,7 @@
 
 [![PC、S600 与 HT 底盘之间的指令和反馈链路](assets/readme/control-link.svg)](docs/showcase.md)
 
-**[查看项目展示 →](docs/showcase.md)** · [离线演练](#离线键盘演练) · [真机部署](#部署到-s600) · [参数与日志](#运动参数)
+**[查看项目展示 →](docs/showcase.md)** · [离线演练](#离线键盘演练) · [真机部署](#部署到-s600) · [参数与日志](#运动参数) · [导航 ROS 2 入口](docs/navigation.md) · [厂家全部话题](docs/vendor-topics.md)
 
 实机调试中，现场操作者已确认键盘运控、平滑起停和原地转向可用。只读预检曾在发送 **0 帧**控制报文的情况下，从 ROS 2 读到 BMS 电量 **65.3%**、底盘摘要电量 **65%**。这两个值来自同一次采样，分别对应 `/ht/bms_info` 与 `/ht/battery_info`。
 
@@ -84,9 +84,16 @@ bash 启动底盘控制台.sh drive --seconds 900
 | 平移提速 / 减速 `ramp_up_time` / `ramp_down_time` | 0.8 / 0.4 s | 0.2–2.0 / 0.1–0.8 s |
 | 转向提速 / 减速 `yaw_ramp_up_time` / `yaw_ramp_down_time` | 1.2 / 0.4 s | 0.4–3.0 / 0.1–0.8 s |
 
+## 导航或自编 ROS 2 节点接入
+
+在连接 USB2CAN 的 S600 上运行厂家 `ht_can_ros2` 驱动后，导航可以用 `geometry_msgs/msg/Twist` 直接控制底盘。仓库提供独立的 ROS 2 启动文件，默认把厂家的 `/ht/ftfd_ctrl` 订阅映射到 `/cmd_vel`。`linear.x`、`linear.y`、`angular.z` 分别对应前后、横移和转向。键盘控制台无需启动。
+
+- [导航接入步骤](docs/navigation.md)涵盖厂家包构建、Wi-Fi 下的 ROS 2 发现、话题映射和只读核验。
+- [厂家 42 个话题的完整参考](docs/vendor-topics.md)逐项列出 **17 个控制订阅**与 **25 个反馈发布**的消息类型及功能，包括 V1.0.7 已注册但没有动作的回调。
+
 ## ROS 2 话题与实验记录
 
-在控制台运行期间，从 PC 的第二个终端订阅电量。下面使用启动器自动构建的工作空间。使用已有工作空间时，将第二行换成对应的 `install/setup.bash` 路径。
+本节对应 PC 键盘控制台的 ROS 桥。它发布下列 12 个反馈及诊断话题。厂家独立驱动提供的控制订阅见上面的完整参考。在控制台运行期间，从 PC 的第二个终端订阅电量。下面使用启动器自动构建的工作空间。使用已有工作空间时，将第二行换成对应的 `install/setup.bash` 路径。
 
 ```bash
 source /opt/ros/humble/setup.bash
@@ -95,12 +102,20 @@ export ROS_LOCALHOST_ONLY=1
 ros2 topic echo /ht/bms_info --once
 ```
 
-| 要检查什么 | 话题 |
-| --- | --- |
-| 急停、碰撞、电机在线情况 | `/ht/state_info` |
-| 电量、充放电状态、温度、BMS 告警字节 | `/ht/bms_info`，另见 `/ht/battery_info` 的底盘摘要 |
-| 车体速度、四轮速度和轮角 | `/ht/motion_info`、`/ht/speed_info`、`/ht/angle_info` |
-| 目标与输出、转向阶段、保护原因、错误字 | `/ht/experiment/status`、`/ht/experiment/motor_errors` |
+| 控制台发布的话题 | 消息类型 | 功能 |
+| --- | --- | --- |
+| `/ht/state_info` | `robot_ros2_msgs/msg/ChassisState` | 急停、碰撞、电机在线和控制状态 |
+| `/ht/motion_info` | `robot_ros2_msgs/msg/FourWheelSteerMotion` | 运动模式与车体速度反馈 |
+| `/ht/speed_info` | `robot_ros2_msgs/msg/FourWheelSteerSpeed` | 四轮驱动速度 |
+| `/ht/angle_info` | `robot_ros2_msgs/msg/FourWheelSteerAngle` | 四个车轮的转向角 |
+| `/ht/encoder_count_info` | `robot_ros2_msgs/msg/FourWheelSteerEncoder` | 四轮编码器计数 |
+| `/ht/current_info` | `robot_ros2_msgs/msg/FourWheelSteerCurrent` | 转向和驱动电机电流 |
+| `/ht/battery_info` | `robot_ros2_msgs/msg/BatteryState` | 底盘摘要电量、电压 |
+| `/ht/bms_info` | `robot_ros2_msgs/msg/Bms` | BMS 荷电量、充放电状态、电流、温度及告警 |
+| `/ht/remote_control_info` | `robot_ros2_msgs/msg/RemoteControl` | 遥控器在线、摇杆与开关状态 |
+| `/ht/auto_charge_info` | `robot_ros2_msgs/msg/AutoCharge` | 自动充电模块的在线、接触及相关反馈 |
+| `/ht/experiment/status` | `std_msgs/msg/String`（JSON） | 目标与输出、转向阶段、保护原因、反馈时效和发送计数 |
+| `/ht/experiment/motor_errors` | `std_msgs/msg/String`（JSON） | 各转向、驱动电机的原始错误字 |
 
 关闭真机窗口后，在 `experiments/runs/<本次会话>/实验报告.txt` 查看结果。`转向协调记录.json` 给出从摆轮到起转确认的过程，`使能中断分析.json` 给出暂停和失能的原因。对照 `remote_gateway.jsonl` 中的 `velocity_target`、`tx` 与 `snapshot`，可以区分键盘目标已变、网关已发指令、底盘速度已变这三个时刻。[ROS 话题映射](ht_experiment/ros_support.py) · [控制逻辑](ht_experiment/control.py)
 
