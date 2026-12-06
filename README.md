@@ -1,8 +1,8 @@
-# Sensia Robotics Car 1 · HT 底盘控制台
+# Sensia Robotics Car 1 · ST 底盘控制台
 
-用 PC 键盘通过 Wi-Fi 操作 HT 四轮转向底盘，在同一窗口对照**按键目标、S600 发出的速度指令和底盘实际反馈**。地瓜派 S600 负责 USB2CAN 收发与运动保护，PC 负责操作界面、ROS 2 话题和实验报告。
+用 PC 键盘通过 Wi-Fi 操作 ST 四轮转向底盘，在同一窗口对照**按键目标、S600 发出的速度指令和底盘实际反馈**。地瓜派 S600 负责 USB2CAN 收发与运动保护，PC 负责操作界面、ROS 2 话题和实验报告。
 
-[![PC、S600 与 HT 底盘之间的指令和反馈链路](assets/readme/control-link.svg)](docs/showcase.md)
+[![PC、S600 与 ST 底盘之间的指令和反馈链路](assets/readme/control-link.png)](docs/showcase.md)
 
 **[查看项目展示 →](docs/showcase.md)** · [离线演练](#离线键盘演练) · [真机部署](#部署到-s600) · [参数与日志](#运动参数) · [导航 ROS 2 入口](docs/navigation.md) · [厂家全部话题](docs/vendor-topics.md)
 
@@ -29,7 +29,7 @@ bash 启动底盘控制台.sh demo
 | --- | --- |
 | PC | Ubuntu 22.04、ROS 2 Humble、`rclpy`、Tk/X11、OpenSSH 客户端。用 `colcon` 构建厂家提供的 `robot_ros2_msgs`，或使用已构建的消息环境。 |
 | S600 | Python 3、`sha256sum`、`fuser`（`psmisc` 包），以及厂商为该平台提供的 ARM64 `libcontrolcan.so` 和其运行依赖。 |
-| 底盘 | HT 四轮转向，已验证 CANalyst-II 兼容 USB2CAN，设备类型 `4`、索引 `0`、第一个 CAN 通道、`500 kbit/s`。运行网关的账户需要有该 USB 设备的读写权限。 |
+| 底盘 | ST 四轮转向，已验证 CANalyst-II 兼容 USB2CAN，设备类型 `4`、索引 `0`、第一个 CAN 通道、`500 kbit/s`。运行网关的账户需要有该 USB 设备的读写权限。 |
 
 **1. 建立 SSH 连接。** 让 PC 和 S600 接入同一局域网。把下面的值换成自己的 SSH 目标和适配器序列号。首次连接时核对 S600 主机指纹。
 
