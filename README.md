@@ -1,4 +1,4 @@
-# Sensia Robotics Car 1 · ST 底盘控制台
+# Sensia Robotics 4WS-4WD 1 · ST 底盘控制台
 
 用 PC 键盘通过 Wi-Fi 操作 ST 四轮转向底盘，在同一窗口对照**按键目标、S600 发出的速度指令和底盘实际反馈**。地瓜派 S600 负责 USB2CAN 收发与运动保护，PC 负责操作界面、ROS 2 话题和实验报告。
 
